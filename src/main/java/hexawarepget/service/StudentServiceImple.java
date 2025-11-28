@@ -1,0 +1,35 @@
+package hexawarepget.service;
+
+import java.util.List;
+
+import hexawarepget.dao.StudentDao;
+import hexawarepget.dao.StudentDaoImple;
+import hexawarepget.model.Student;
+
+public class StudentServiceImple implements StudentService{
+    private  StudentDao dao=new StudentDaoImple();
+    
+    @Override
+    public boolean addStudent(Student student) {
+        
+       return dao.saveStudent(student);
+    }
+
+    @Override
+    public Student findStudent(int id){
+        return dao.findStudent(id);
+    }
+
+    @Override
+    public List<Student> findAllStudent() {
+        return dao.findAllStudent();
+    }
+
+    @Override
+    public boolean deleteStudent(int id) {
+        // TODO Auto-generated method stub
+        return dao.deleteStudent(id);
+    }
+    
+
+}
