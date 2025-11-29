@@ -7,6 +7,11 @@ import hexawarepget.dao.StudentDaoImple;
 import hexawarepget.model.Student;
 
 public class StudentServiceImple implements StudentService{
+    
+    // create a object based on interface 
+    // not on implementation to support losse coupling 
+    // infuture we can able to chnage the entire implementation 
+    
     private  StudentDao dao=new StudentDaoImple();
     
     @Override
@@ -27,8 +32,14 @@ public class StudentServiceImple implements StudentService{
 
     @Override
     public boolean deleteStudent(int id) {
-        // TODO Auto-generated method stub
+        
         return dao.deleteStudent(id);
+    }
+
+    @Override
+    public boolean updateStudent(int id, Student student) {
+        // TODO Auto-generated method stub
+        return dao.updateStudent(id, student);
     }
     
 

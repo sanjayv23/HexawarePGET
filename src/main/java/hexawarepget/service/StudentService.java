@@ -9,4 +9,5 @@ public interface StudentService {
     Student findStudent(int id);
     List<Student> findAllStudent();
     boolean deleteStudent(int id);
+    boolean updateStudent(int id,Student student);
 }
